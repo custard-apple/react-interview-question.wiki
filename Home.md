@@ -77,3 +77,75 @@ sayHelloJon() // Hi,ye,fgdfhfhg Jon Kuperman
 var sayHelloJon = say.bind(person1, 'Hi', 'ye', 'fgdfhfhg');
 sayHelloJon() //Hi Jon Kuperman
 ```
+
+### `What is Function binding or Function Borrowing ?`
+```
+With the bind() method, an object can borrow a method from another object.
+
+1. Function Borrowing
+The member object borrows the fullname method from the person object:
+
+const person = {
+  firstName:"John",
+  lastName: "Doe",
+  fullName: function () {
+    console.log(this.firstName + " " + this.lastName);
+  }
+}
+
+const member = {
+  firstName:"Hege",
+  lastName: "Nilsen",
+}
+ 
+person.fullName.bind(member)();
+OR  
+let fullName = person.fullName.bind(member);
+console.log(fullName())
+
+=> Output: Hege Nilsen
+
+2. Preserving this
+When passing object methods as callbacks, for instance to setTimeout, there’s a known problem: "losing this".
+Sometimes the bind() method has to be used to prevent loosing this.
+
+const person = {
+  firstName:"John",
+  lastName: "Doe",
+  display: function () {
+     console.log(this.firstName + " " + this.lastName);
+  }
+}
+
+setTimeout(person.display, 3000); // undefined undefined
+
+=> Output: undefined undefined
+
+Here the output will be undefined undefined 
+Once a method is passed somewhere separately from the object – this is lost.
+The method setTimeout in-browser is a little special: it sets this=window for the function call
+So for this.firstName it tries to get window.firstName, which does not exist. In other similar cases, usually this just becomes undefined.
+
+JS Functions provide a built-in method [bind](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) 
+that allows to fix this.
+
+The basic syntax is:
+let boundFunc = func.bind(context);
+The result of func.bind(context) is a special function-like “exotic object”, that is callable as function and 
+transparently passes the call to func setting this=context.
+
+In other words, calling boundFunc is like func with fixed this.
+
+In the following example, the bind() method is used to bind person.display to person.
+const person = {
+  firstName:"John",
+  lastName: "Doe",
+  display: function () {
+     console.log(this.firstName + " " + this.lastName);
+  }
+}
+
+setTimeout(person.display.bind(person), 3000); // John Doe after 1 sec
+
+=> Output: John Doe
+```
