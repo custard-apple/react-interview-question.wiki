@@ -21,7 +21,6 @@ Call invokes the function and allows you to pass in arguments one by one.
 Apply invokes the function and allows you to pass in arguments as an array.
 
 Bind returns a new function, allowing you to pass in a this array and any number of arguments.
-
 ```
 **Call Vs Apply Vs Bind Examples**
 
@@ -32,7 +31,6 @@ var person2 = {firstName: 'Kelly', lastName: 'King'};
 function say(greeting) {
     console.log(greeting + ' ' + this.firstName + ' ' + this.lastName);
 }
-
 ```
 
 **CALL**
@@ -43,7 +41,6 @@ say.call(person2, 'Hello'); // Hello Kelly King
 
 say.call(person1, ['Hello']); // Hello Jon Kuperman
 say.call(person1, ['Hello', 1, 2, 3]); // Hello,1,2,3 Jon Kuperman
-
 ```
 **APPLY**
 ```
@@ -53,7 +50,6 @@ say.apply(person2, ['Hello']); // Hello Kelly King
 say.apply(person1, 'Hello'); // Uncaught TypeError: CreateListFromArrayLike called on non-object
 
 say.apply(person1, ['Hello']); // Hello Jon Kuperman
-
 ```
 **BIND**
 ```
@@ -80,6 +76,4 @@ sayHelloJon() // Hi,ye,fgdfhfhg Jon Kuperman
 
 var sayHelloJon = say.bind(person1, 'Hi', 'ye', 'fgdfhfhg');
 sayHelloJon() //Hi Jon Kuperman
-
-
 ```
