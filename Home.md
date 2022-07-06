@@ -149,3 +149,44 @@ setTimeout(person.display.bind(person), 3000); // John Doe after 1 sec
 
 => Output: John Doe
 ```
+
+### `What is typeOf ?`
+```
+class Car {
+  constructor(name, year) {
+    this.name = name;
+    this.year = year;
+  }
+}
+
+typeof Car
+'function'
+
+typeof Car.prototype
+'object'
+
+typeof Car.name
+'string'
+
+var a = function(){};
+typeof(a)
+'function'
+
+typeof(a.prototype);
+'object'
+
+typeof(a.length)
+'number'
+
+typeof(undefined)
+'undefined'
+
+typeof(null)
+'object'
+
+typeof(true)
+'boolean'
+
+typeof('')
+'string'
+```
