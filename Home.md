@@ -1,5 +1,28 @@
 Welcome to the react-interview-question wiki!
 
+### `Write a program to find duplicated in an array ?`
+```
+let ar = ["apple","apple","mango","mango","mango","mango","grapes","grapes","mango"];
+output: {apple: 2, mango: 5, grapes: 2}
+
+a. using map 
+var final = {};
+ar.map((item) => {
+    
+    final[item] = final[item] ? final[item]+1 : 1;
+    
+    return final;
+})
+console.log(final)
+
+b. using forEach
+var final = {};
+ar.forEach(function (x) { 
+    final[x] = (final[x] || 0) + 1; 
+});
+console.log(final)
+```
+
 ### `Write a program to change label on button from Play to Stop and vice-versa ?`
 ```
 import React, { useState } from "react";
