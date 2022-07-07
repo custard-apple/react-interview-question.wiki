@@ -1,5 +1,28 @@
 Welcome to the react-interview-question wiki!
 
+### `Write a program to change label on button from Play to Stop and vice-versa ?`
+```
+import React, { useState } from "react";
+
+export default function App() {
+  const [label, setLabel] = useState("Play");
+  const changeLabel = () => {
+    if( label === "Play" ){
+      setLabel("Stop");
+    } else {
+      setLabel("Play");
+    }
+  };
+  return (
+    <div className="App">
+      <button className="btn-play" onClick={changeLabel}>
+      {label}
+      </button>
+    </div>
+  );
+}
+
+```
 
 ### `What is Hoisting ?`
 ```
@@ -190,3 +213,5 @@ typeof(true)
 typeof('')
 'string'
 ```
+
+
